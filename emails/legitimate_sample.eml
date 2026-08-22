@@ -1,0 +1,26 @@
+Delivered-To: teammate@example.com
+Received: from mail.example.com (mail.example.com [198.51.100.10])
+  by mx.example.com with ESMTPS; Tue, 3 Feb 2026 09:00:00 -0000
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=example.com; dkim=pass header.d=example.com; dmarc=pass header.from=example.com
+Return-Path: <newsletter@example.com>
+From: "Example Corp Newsletter" <newsletter@example.com>
+Reply-To: newsletter@example.com
+To: teammate@example.com
+Subject: Your weekly digest from Example Corp
+Date: Tue, 3 Feb 2026 09:00:00 -0000
+Message-ID: <weekly-2026-02-03@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi there,
+
+Here's what happened this week at Example Corp:
+
+- We shipped the new dashboard.
+- The quarterly report is available on the intranet.
+- Team lunch is on Friday at noon.
+
+You can read the full digest at https://www.example.com/digest/2026-02-03
+
+Thanks,
+The Example Corp Team
