@@ -1,129 +1,113 @@
 # Phishing Email Investigation
 
-This project is a small hands-on exercise for analyzing suspicious emails from a SOC analyst point of view.
+A hands-on email security investigation project documenting how I triage suspicious messages from a SOC analyst's perspective. The repository contains three raw `.eml` samples, case-by-case investigation notes, and supporting screenshots.
 
-I worked with three `.eml` samples and followed the same process for each one: reading the headers, checking the sender information, reviewing SPF/DKIM/DMARC, looking for suspicious links or domains, checking relevant indicators with threat-intelligence tools, and then deciding whether the message was phishing or benign.
+The focus is on examining the evidence behind an email verdict — not relying on a subject line, a single indicator, or an automated score.
 
-The three cases include two phishing emails and one benign email.
+## Project overview
 
-## What I Looked At
+I investigated three email samples: two phishing cases and one benign case. For each message, I reviewed the available headers and authentication results, checked sender and URL consistency, identified social-engineering indicators, and documented a verdict with recommended response actions.
 
-- From, Reply-To and Return-Path
-- Received headers and sending IP
-- SPF, DKIM and DMARC
-- Sender and domain mismatches
-- URLs, domains and IP addresses
-- Email content and social-engineering signs
-- VirusTotal and URLScan results
-- Final verdict and recommended response
+| Case | Verdict | Key findings |
+|---|---|---|
+| [01 — Microsoft account impersonation](reports/01-case.md) | **Phishing** | Lookalike sender domain, SPF/DKIM/DMARC failures, urgent account-security message, shortened URL |
+| [02 — Example Corp newsletter](reports/02-case.md) | **Benign** | SPF/DKIM/DMARC passed, sender fields aligned, link matched the sender domain, no obvious credential or payment request |
+| [03 — PayPal account impersonation](reports/03-case.md) | **Phishing** | `paypa1` lookalike domain, mismatched Reply-To and Return-Path, SPF/DMARC failures, absent DKIM, unrelated URLs and IP-based link |
 
-## Cases
+## Investigation workflow
 
-### Case 01 — Microsoft Account Phishing
+I followed the same triage process for each sample:
 
-The message pretends to be from Microsoft and uses an account-security warning to create urgency.
-
-Main findings:
-
-- Sender domain: `microsoftonline-verify.com`
-- SPF: Fail
-- DKIM: Fail
-- DMARC: Fail
-- Microsoft branding and an urgent sign-in warning
-- Shortened Bitly URL
-
-The checked indicators did not have current malicious reputation hits in VirusTotal, but the email was still classified as **Phishing** based on the sender, authentication results, URL and message content.
-
-### Case 02 — Benign Example Corp Email
-
-This message looked like a normal company newsletter.
-
-Findings:
-
-- SPF: Pass
-- DKIM: Pass
-- DMARC: Pass
-- From, Reply-To and Return-Path matched
-- No obvious credential request or urgent action
-- URL matched the sender domain
-
-The final verdict was **Benign**.
-
-### Case 03 — PayPal Phishing
-
-This email claims to be from PayPal and says the account has been limited.
-
-Main findings:
-
-- Lookalike sender domain using `paypa1`
-- Different Reply-To and Return-Path domains
-- SPF: Fail
-- DKIM: None
-- DMARC: Fail
-- Urgent 24-hour account warning
-- Links pointing to unrelated/test domains
-- Direct IP-based verification link
-
-The final verdict was **Phishing**.
-
-## Investigation Process
+1. **Review the raw email** — inspect the `.eml` source, message metadata and relevant headers.
+2. **Examine the sender** — compare From, Reply-To and Return-Path; look for impersonation and domain inconsistencies.
+3. **Review email authentication** — interpret SPF, DKIM and DMARC results where available.
+4. **Inspect the route and indicators** — review Received headers, sending IPs, URLs and domains.
+5. **Check threat intelligence** — look up relevant indicators and record the results available at the time of investigation.
+6. **Review the message content** — identify urgency, account-threat language, credential requests and other social-engineering signals.
+7. **Document the outcome** — record the verdict, supporting evidence and practical response recommendations.
 
 ```text
-.EML file
-    ↓
-Header analysis
-    ↓
+Raw .eml
+   |
+   v
+Header and sender review
+   |
+   v
 SPF / DKIM / DMARC
-    ↓
-Sender and domain checks
-    ↓
-IOC extraction
-    ↓
-VirusTotal / URLScan
-    ↓
-Email content analysis
-    ↓
-Verdict
-    ↓
+   |
+   v
+URL, domain and IP inspection
+   |
+   v
+Threat-intelligence checks
+   |
+   v
+Content and social-engineering review
+   |
+   v
+Evidence-based verdict
+   |
+   v
 Recommended response
-
 ```
 
-## Tools Used
+## Skills demonstrated
 
-`Email raw source / header analysis`
+- **Email analysis:** reading raw email source and interpreting common message headers.
+- **Email authentication:** understanding SPF, DKIM and DMARC results and their role in sender validation.
+- **Phishing indicators:** identifying sender impersonation, lookalike domains, mismatched reply paths, suspicious links and urgency-based social engineering.
+- **IOC review:** extracting URLs, domains and IP addresses and checking available threat-intelligence reputation.
+- **SOC documentation:** writing investigation findings, explaining verdicts and outlining containment and follow-up actions.
 
-`VirusTotal`
+## Tools and evidence
 
-`URLScan`
+| Tool / evidence | How it was used |
+|---|---|
+| Raw `.eml` files | Primary source for reviewing message headers and content |
+| Email authentication results | Reviewing SPF, DKIM and DMARC outcomes |
+| VirusTotal | Checking the reputation of relevant indicators |
+| URL and domain inspection | Reviewing link destinations and sender-domain consistency |
+| Screenshots | Retaining visual evidence alongside the written case notes |
 
-`Basic IOC analysis`
+## Repository structure
 
-## Repository Structure
-
-
-```Phishing-email-investigation/
-
-
+```text
+phishing-email-investigation/
 ├── emails/
-├── cases/
-│   ├── 01-phishing-email.md
-│   ├── 02-benign-email.md
-│   └── 03-phishing-email.md
-│
+│   ├── legitimate_sample.eml
+│   ├── real phishing.eml
+│   └── sus email.eml
+├── reports/
+│   ├── 01-case.md
+│   ├── 02-case.md
+│   └── 03-case.md
 ├── screenshots/
-│   ├── case-01/
-│   ├── case-02/
-│   └── case-03/
-│
-├── README.md
-└── methodology.md
+│   ├── 01-case/
+│   ├── 02-case/
+│   └── 03-case/
+└── README.md
 ```
 
-What I Learned
+## Case reports
 
-The main goal was not just to identify obvious phishing emails, but to look at the available evidence before deciding on a verdict.
+Each report contains the email details, relevant header and indicator analysis, findings, verdict, reasoning and recommended response.
 
-The benign case was also useful because not every unusual-looking message should be treated as malicious. The headers, authentication results, sender details, links and message content all need to be considered together.
+- [Case 01 — Microsoft account phishing](reports/01-case.md)
+- [Case 02 — Benign email investigation](reports/02-case.md)
+- [Case 03 — PayPal phishing](reports/03-case.md)
 
-This project helped me practice email header analysis, SPF/DKIM/DMARC checks, IOC extraction, threat-intelligence lookups and basic phishing triage.
+## Investigation notes and limitations
+
+- The verdicts are based on the evidence documented in each case. A failed authentication result or suspicious-looking URL is an indicator to investigate, not proof on its own.
+- In Case 01, the recorded VirusTotal checks did not show positive malicious-reputation detections at the time of review; the phishing verdict was based on the combined sender, authentication, URL and content evidence.
+- Cases 02 and 03 use example/test domains and documentation IP addresses. They are illustrative samples, not evidence of attacks against the organizations named in the messages.
+- Threat-intelligence results can change. The findings in these reports reflect the checks recorded during the investigation.
+- This repository documents manual analysis. It does not contain an automated detection engine, malware sandbox, mail-gateway integration or production response workflow.
+
+## Purpose
+
+I built this project to practise a repeatable email-triage workflow and improve how I collect, interpret and communicate evidence during a phishing investigation. It reflects the kind of structured analysis and clear case documentation expected in entry-level SOC and security analyst work.
+
+---
+
+*For educational and defensive security learning. Do not interact with suspicious links or attachments on a production system.*
